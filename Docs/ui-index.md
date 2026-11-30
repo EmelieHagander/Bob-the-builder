@@ -28,6 +28,21 @@ Current implementation anchors:
 - Phase UI should use text/icon + mostly neutral/brand treatment so lifecycle phase does not compete with readiness/blocker colors.
 - The original `Docs/Mockups and initial plans/bob-the-builder.html` is a historical style/composition anchor, not a pixel or behavior specification.
 
+## Boningshuset navigation workshop (2026-11-30)
+
+**Design notes.** The owner recognises projects by their pictures and usually returns to work already in progress. With several projects open, she also wants to find Bob’s messages and see which ones need her reply. A participant may enter one shared project directly. The proposed overview and project page cover those two entry points. The bottom menu, its labels and whether it changes with context are still open.
+
+Review the next mockup against the [five accepted outcomes](user-stories.md#product-mandate--2026-09-24) and the [existing work modes](#core-work-modes). Walk through these examples on a phone:
+
+| Starting situation | What the person should be able to finish |
+| --- | --- |
+| A first-time builder asks for a bunk bed. | Give Bob the idea and room photos. Follow his proposal through a drawing, material needs, cuts and illustrated work. Record what was actually built. Either the builder or Bob can attach a picture or drawing to the step where it will be used. |
+| An owner returns to Boningshuset with several projects running. | Recognise the right project by its picture, see which question needs a decision and pick up the affected step. Open a room from the drawing. Follow the VVS work area across both toilets, or find both VVS and surface finishes in the downstairs toilet. Keep its estimated dimensions visible until someone measures it. |
+| A helper opens a build-day invitation and later has to cancel. | Find the time, room, task, teammate and current instructions directly. The organiser can see which skill and shift need cover, adjust the schedule and carry unfinished work to the next day. |
+| The food coordinator prepares Saturday lunch. | See who is coming, check dietary needs, update portions and tick off the food shopping. A change in attendance should be traceable from the day plan to the meal. |
+
+Use the [domain dictionary](domain-dictionary.md) to distinguish a physical room from an optional work area. A small project can have steps directly under the project. Buildings and measured room records remain useful across projects. For the next workshop, compare what the owner, helper and food coordinator each need to see first, and which actions should stay in the same place across views.
+
 ## Surface anatomy
 
 ### App shell
