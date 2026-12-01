@@ -123,3 +123,19 @@ En separat komponentkörning med simulerad lagring gav samma bildklassning för 
 **Föreslagen UI-ändring.** Behåll fri projektstart och det skickade originalmeddelandet. Låt det aktuella målet kunna ändras på projektsidan. Visa observationen under **Så ser det ut i dag** och gällande önskemål under **Det vill du göra**. Ett foto som tas för att visa rummet får nuläge som förval. På bilder och anteckningar ska ägaren kunna se och korrigera syftet, exempelvis nuläge, förslag eller bygginstruktion. Bildens syfte och vilka bilder som bifogas till Bob är oberoende val. Ett uttryckligt val av ett förslag hör till lösningsbeslutet. Det gör inte skissen till dokumentation av genomfört arbete. [Underlagens befintliga syften](media-and-steps.md#image-lifecycle-and-recovery) · [Förval utifrån var en bild läggs till](../src/components/ProjectImages.tsx)
 
 **Godkänt vid omtest** när ägaren direkt efter återbesök kan peka ut vad som finns vid fönstret, vilken vägg som gäller nu och vilket underlag som visar förslaget. En bygginstruktion ska gå att känna igen vid sitt arbetssteg. Det första meddelandet och ursprungsfotot ska fortfarande gå att öppna.
+
+## Omtest av US-001–003 i mockup v6
+
+**1 december 2026.** Vi följde ett nytt våningssängsprojekt genom start, målbyte och återbesök. Alla tre UI-flöden gick att slutföra i den privata mockupen. Vi provade också den befintliga våningssängens bilder från planeringen och byggsteget. [Öppna mockupen](https://bob-boningshuset-prototyp.emelie569197.chatgpt.site)
+
+| Användarberättelse | Vad omtestet visade |
+| --- | --- |
+| US-001 · Börja med foto och egna ord | Det räckte med ett projektnamn. Ett fritt utkast med ett provfoto och en skiss gick att lämna och öppna igen. Ägaren valde bort skissen från meddelandet och skickade fotot. Originalet öppnades senare från **Tidigare samtal**. Skissen låg kvar i projektet. |
+| US-002 · Skilj nuläget från det vi vill bygga | Skrivbordet vid fönstret syntes under **Så ser det ut i dag**. Efter ett uttryckligt byte från långvägg till kortvägg visade **Det vill du göra** kortväggen. Originalmeddelandet och det första målet fanns kvar efter omladdning. En bygginstruktion gick att spara som anteckning. Äldre projekt fick också den nya sammanfattningen när de öppnades. |
+| US-003 · Hitta projektets bilder och ritningar | Biblioteket fanns före och efter första meddelandet. Bilderna visade sitt syfte. I det befintliga projektet samlades den historiska ritningen, nulägesskissen, placeringsförslaget, principritningen och sparade stegbilder. Ett original som sparats på **Förbered delarna** gick att återfinna därifrån och från projektbiblioteket efter omladdning. |
+
+**Två beslut som fungerar tillsammans.** Bildens syfte går att ändra oberoende av vilka bilder ägaren skickar till Bob. En långväggsskiss ligger kvar bland projektets förslag när ägaren vill prova kortväggen. Historiken visar hur projektet började och projektsidan visar vad som gäller nu.
+
+**Kontroll av husets äldre underlag.** Ett särskilt test med ”På ritningen från 1977 finns det ett fönster där” fångade en felklassning. Efter korrigering hålls den uppgiften utanför dagens observationer. Ägaren kan ändra syftet på en anteckning och redigera aktuellt mål på projektsidan.
+
+**Så verifierades det.** Testet i Chrome och de isolerade komponenttesterna kördes mot publicerad källversion `6146fc2` med fiktiva uppgifter. Komponenttesterna jämförde originalbytes, skilde två projekt med samma namn åt och följde stegbilden in i deltagarvyn. Bobs svar och exempelskiss är lokala demonstrationer. Testet av stegkoppling gäller det befintliga byggsteget. Egna steg och arbetsområden i ett nystartat projekt, verklig AI-tolkning och synk mellan två telefoner ligger utanför omtestet.
