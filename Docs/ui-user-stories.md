@@ -139,3 +139,14 @@ En separat komponentkörning med simulerad lagring gav samma bildklassning för 
 **Kontroll av husets äldre underlag.** Ett särskilt test med ”På ritningen från 1977 finns det ett fönster där” fångade en felklassning. Efter korrigering hålls den uppgiften utanför dagens observationer. Ägaren kan ändra syftet på en anteckning och redigera aktuellt mål på projektsidan.
 
 **Så verifierades det.** Testet i Chrome och de isolerade komponenttesterna kördes mot publicerad källversion `6146fc2` med fiktiva uppgifter. Komponenttesterna jämförde originalbytes, skilde två projekt med samma namn åt och följde stegbilden in i deltagarvyn. Bobs svar och exempelskiss är lokala demonstrationer. Testet av stegkoppling gäller det befintliga byggsteget. Egna steg och arbetsområden i ett nystartat projekt, verklig AI-tolkning och synk mellan två telefoner ligger utanför omtestet.
+
+## Bildkopplingar och äldre ritningar i mockup v7
+
+**1 december 2026.** Vi körde om US-001–003 och provade två fall där v6 behövde ändras. Den privata mockupen använder fortfarande webbläsarens lokala lagring.
+
+| Situation | Vad vi verifierade |
+| --- | --- |
+| US-003 · Samma foto behövs på två ställen i ett eget projekt | Ägaren skapade arbetsområdet **Snickeri i barnrummet** och steget **Prova sängens placering**. Från steget gick det att välja ett befintligt nulägesfoto. I biblioteket under **Används i** gick det att lägga till området och ta bort bara stegkopplingen. Efter omladdning var steget tomt och originalet gick fortfarande att öppna från området. |
+| US-002 · En gammal ritning beskriver både ett fönster och en dörr | Två uppgifter i samma mening om 1977 års ritning hamnade under **Anteckningar**. En ny mening om var skrivbordet står i dag hamnade under **Så ser det ut i dag**. Hela ursprungsmeddelandet fanns kvar efter omladdning. I ett separat test av ett äldre projekt behöll en anteckning som ägaren själv hade korrigerat sin klassning. |
+
+Båda exemplen provades i Chrome. Automatiska tester verifierade också att arbetssteg med samma namn går att skilja åt genom sitt område, att bilder stannar i rätt projekt och att det går att försöka igen efter en misslyckad sparning. De tidigare testerna för fri projektstart, ändrat mål och återbesök till bilderna gick igenom. [Öppna mockupen](https://bob-boningshuset-prototyp.emelie569197.chatgpt.site/)
