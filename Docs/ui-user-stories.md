@@ -193,3 +193,16 @@ Båda exemplen provades i Chrome. Automatiska tester verifierade också att arbe
 | Stil och igenkänning | Exempelprojektet hade en bild på **Fortsätt**. Ett eget projekt med ett sparat nulägesfoto fick ett kort med enbart text. | Använd en igenkännbar projektbild, projektnamnet och en konkret nästa handling på befintligt kort. Behåll **Från Bob** som ingång till meddelanden i andra projekt. |
 
 **Godkänt vid omtest** när ägaren kan återvända efter projektbyte, känna igen rätt projekt och med ett tryck öppna den påbörjade uppgiften eller den kvarstående frågan. Prova även när det saknas ett foto och när en öppen fråga hör till ett annat projekt. Verklig synk mellan telefoner och längre tids lagring återstår att verifiera.
+
+## US-005 · Omtest av återbesöket
+
+**Godkänt i mockup v9.** Ägaren kan byta projekt, öppna appen igen och fortsätta med ett tryck. En öppen punkt i ett annat projekt går att nå från **Från Bob**.
+
+| När ägaren kommer tillbaka | Verifierat i omtestet |
+| --- | --- |
+| Våningssängens kapning pågår | **Fortsätt** och **Mina projekt** öppnade kaplistan direkt. P01 och P03 var avprickade och P02 återstod. Inköp gick också att återuppta. Ett besök i byggguiden ändrade inte projektets fas. |
+| Ägaren har svarat att fönstret behöver mätas | **Kvar att göra** visade ”Mät för att se om fönstret går att öppna.” Ägaren kunde rätta, avsluta och återöppna punkten. Originalsvaret låg kvar i samtalet. Ett redan uppmätt fönster skapade ingen ny uppgift. |
+| Bara toaletten nere har godkända mått | Husöversikten visade **Godkända mått nere · Fältmått saknas uppe**. Det gick att öppna det godkända måttet med källa och mätplats. |
+| Ägaren växlar mellan egna projekt | **Fortsätt** använde projektets sparade originalfoto. Ett projekt utan foto visade namn och nästa handling. Projekt med samma namn behöll sina egna arbetssteg. |
+
+**Testat** i Chrome på mobilbredd (375 px tillgänglig innehållsbredd) och i sju automatiserade återbesöksscenarier. Ett tidigare sparat v8-svar gick att återuppta och förblev avslutat efter nästa omladdning. Tidigare kontroller för US-001–004 passerade också. Mockupen sparar i samma webbläsare. Synk mellan enheter och längre tids lagring återstår att verifiera. Källversion `e572823`. [Öppna mockupen](https://bob-boningshuset-prototyp.emelie569197.chatgpt.site/)
