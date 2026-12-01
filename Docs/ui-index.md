@@ -32,6 +32,8 @@ Current implementation anchors:
 
 **Design notes.** The owner recognises projects by their pictures and usually returns to work already in progress. With several projects open, she also wants to find Bob’s messages and see which ones need her reply. A participant may enter one shared project directly. The proposed overview and project page cover those two entry points. The bottom menu, its labels and whether it changes with context are still open.
 
+The [Swedish story-to-UI guide](ui-user-stories.md) maps these situations to what people see first, what they can do and how the next person sees the result. It also gives mobile test scenarios and a way to compare menu labels.
+
 Review the next mockup against the [five accepted outcomes](user-stories.md#product-mandate--2026-09-24) and the [existing work modes](#core-work-modes). Walk through these examples on a phone:
 
 | Starting situation | What the person should be able to finish |
