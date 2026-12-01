@@ -101,3 +101,9 @@ Ett foto gick aldrig att lämna i det nya projektet. Därför återstår att pro
 **Prioritera nästa projektsida.** Öppna det nyskapade projektet med **Vad vill du bygga?**, plats för ett nulägesfoto och **Skicka till Bob**. Vid återkomst ska idén, fotot och Bobs nästa steg ligga tillsammans. Appkoden har redan ett idéfält som öppnar ett utkast och en projektchatt som kan skicka text och bilder tillsammans. De granskades i källkod. [Projektstarten](../src/components/ProjectStart.tsx) · [Projektchatten](../src/components/AskBob.tsx)
 
 **Godkänt vid omtest** när ägaren kan beskriva målet, skicka ett foto och öppna samma original efter omladdning. Bob ska kunna hjälpa utifrån den sparade idén och ge ett begripligt nästa steg. Om ett mått behövs ska han kunna be om just det och låta värdet stå öppet tills någon har mätt.
+
+### Omtest i mockup v5 · US-001
+
+I [den privata mockupen](https://bob-boningshuset-prototyp.emelie569197.chatgpt.site) räcker ett projektnamn för att börja. Ägaren kan välja byggnad senare, skriva målet med egna ord och välja vilka foton som följer med vid **Skicka till Bob**. Foton som väljs bort finns kvar i projektets galleri. Vyn **Från Bob** visar vilket projekt som väntar på ägarens svar.
+
+**Testat i webbläsare den 1 december 2026.** Ett namngivet våningssängsprojekt skapades utan byggnad eller mått. Idén och fotoavvalet fanns kvar efter omladdning. När provfotot valdes igen och idén skickades gick det att öppna samma original från projektet, svara på frågan om sängens placering och koppla Boningshuset i efterhand. Ett separat regressionstest kontrollerade att senare tillagda foton lämnar det skickade bildurvalet intakt. Bob visar ett exempelsvar och mockupen sparar ändringar i den egna webbläsaren.
