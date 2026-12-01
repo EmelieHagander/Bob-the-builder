@@ -48,3 +48,40 @@ Använd de fyra befintliga [användarresorna](user-stories.md#cross-epic-end-to-
 För menyn räcker ett enkelt **trädtest**. Visa bara menynamnen och be personen hitta söndagens matinköp eller ritningen till sin uppgift. Prova sedan samma mål i den klickbara vyn. Då kan vi skilja problem med namnen från problem med bild, placering och knappar.
 
 Anteckna per försök **klarade själv / behövde hjälp / fastnade**, första felvalet och vad nästa person faktiskt såg. Fel projekt, dag, måttkälla eller ritningsversion väger tyngre än ett extra tryck. Jämför menyförslagen när vi sett var någon tappar bort sig. [Workshopanteckningar och belagda fynd](ui-index.md#boningshuset-navigation-workshop-2026-11-30)
+
+## Testutfall 1 december 2026
+
+### Den valda byggdagen tappas i Bob
+
+Vi provade två byggdagar i appkoden. Lördagen hade en deltagare, uppgiften **Mät** och ingen som behövde glutenfritt. Söndagen hade två deltagare, uppgiften **Måla** och en som behövde glutenfritt.
+
+| Från söndagens byggdag | Vad deltagaren såg |
+| --- | --- |
+| Öppna byggdagen | Rätt datum och söndagens målningsuppgift. |
+| Öppna **Mina uppgifter** | Lördagens mätning låg först. Söndagens målning hamnade bland övriga öppna uppgifter. |
+| Öppna **Mat och allergier** | Båda dagarnas luncher syntes. Sammanfattningen visade lördagens enda gäst och räknade samtidigt in söndagens glutenfria portion. |
+
+**Prioritera dagvalet.** Låt byggdagen följa med när någon öppnar sina uppgifter eller sin lunch. Räkna antal gäster och kostbehov från anmälningarna till just den dagen. Godkänt om söndagens två gäster och en glutenfri portion visas från söndagens byggdag, och lördagen fortfarande visar en gäst och noll glutenfria. [Byggdagens länkar](https://github.com/EmelieHagander/Bob-the-builder/blob/bfbc079e7e26aaf19892db25052ba40584ef8f6c/src/pages/EventDetail.tsx#L158-L169) · [Beräkning av kostbehov](https://github.com/EmelieHagander/Bob-the-builder/blob/bfbc079e7e26aaf19892db25052ba40584ef8f6c/src/data/databaseCore.ts#L2144-L2154)
+
+### Vad som hände i mobilprototypen
+
+| Försök | Utfall | Vad det betyder för gränssnittet |
+| --- | --- | --- |
+| Kim lämnar mått för toaletten nere. Ägaren granskar och laddar om. | Rätt rum gick att nå direkt. Ägaren såg Kims testmått och mätplats, och godkännandet låg kvar. Rumsbilden saknade ritningens namn och version. | Behåll genvägen från uppgiften. Visa vilket underlag Kim använde och låt ägaren jämföra med skissen. |
+| Matansvarig prickar av en glutenfri portion. Kim byter sedan till glutenfritt. | Portionsplanen ändrades från fem vanliga och en glutenfri till fyra och två. Inköpen visade ändå **Alla varor är köpta**. | Behåll köpt antal. När behovet växer ska listan här visa **1 portion kvar att köpa**. |
+| Kim lämnar återbud. Ägaren och matansvarig öppnar sina vyer. | Ägaren såg att VVS saknade ansvarig och lunchen minskade från sex till fem portioner. Kim kunde fortfarande öppna mätuppgiften som sin och skicka in en ny rapport. | Visa att ansvaret har lämnats tillbaka även hos Kim. |
+| Pricka av och ångra i kaplistan, projektets inköp och den gemensamma inköpslistan. Lämna vyn och ladda om. | Samtliga tre listor behöll rätt rader och antal. | Behåll avprickningen och det synliga antalet som återstår. |
+| Ägaren väljer entréförslag A, går hem och fortsätter med våningssängen. | Rätt projekt öppnades i båda fallen och entrévalet sparades. På arbetsbänken stod ändå **Granska entréförslaget**, fast raden under sa **Förslag A valt** och projektnamnet hade försvunnit. | Låt rubriken följa beslutet. Visa **Väntar på ditt val** före svaret och **Förslag A valt** efteråt. Behåll projektnamnet i båda lägena. |
+
+### Om ett foto avbryts
+
+Vi valde ett foto till ett byggsteg och tryckte **Spara** igen i samma dialog efter ett simulerat avbrott. Klienten gav det andra försöket ett nytt bild-id. Utfallet berodde på när avbrottet kom.
+
+| När avbrottet kom | Efter andra trycket på Spara |
+| --- | --- |
+| Innan filen hade sparats | En bildfil och två bildposter. Den första posten låg kvar som ofullständig. |
+| När filen redan hade sparats men innan uppladdningen hann bekräftas | Två byteidentiska filer i testlagringen. Båda försöken angav samma byggsteg. En bildpost var färdig och en stod kvar som ofullständig. |
+
+**Prova igen så här.** Samma valda fil ska kunna sparas igen efter båda sorternas avbrott. Efter omladdning ska deltagaren hitta ett foto på rätt steg och ägaren se att uppladdningen är klar. [Formulärets sparknapp](https://github.com/EmelieHagander/Bob-the-builder/blob/bfbc079e7e26aaf19892db25052ba40584ef8f6c/src/components/ProjectImages.tsx#L60-L65) · [Hantering av bild-id](https://github.com/EmelieHagander/Bob-the-builder/blob/bfbc079e7e26aaf19892db25052ba40584ef8f6c/src/data/projectFiles.ts#L107-L130)
+
+**Så testades det.** Mobilprototypen (`2121216`) provades i Chrome och med isolerade meny- och formulärtester. Mått, inköp och anmälningar var fiktiva. Ägare och deltagare kunde dela tillstånd i samma webbläsare. Med separat lagring såg ägaren enbart de gamla skissmåtten. Två personer på varsin telefon och deras spontana menyval återstår att prova. Prototypen har bara lördagen i matvyn. Tvådagarsfallet och fotoförsöken kördes därför separat mot Bobs klientkod (`bfbc079`) med simulerade data och lagring.
