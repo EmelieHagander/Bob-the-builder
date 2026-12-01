@@ -150,3 +150,21 @@ En separat komponentkörning med simulerad lagring gav samma bildklassning för 
 | US-002 · En gammal ritning beskriver både ett fönster och en dörr | Två uppgifter i samma mening om 1977 års ritning hamnade under **Anteckningar**. En ny mening om var skrivbordet står i dag hamnade under **Så ser det ut i dag**. Hela ursprungsmeddelandet fanns kvar efter omladdning. I ett separat test av ett äldre projekt behöll en anteckning som ägaren själv hade korrigerat sin klassning. |
 
 Båda exemplen provades i Chrome. Automatiska tester verifierade också att arbetssteg med samma namn går att skilja åt genom sitt område, att bilder stannar i rätt projekt och att det går att försöka igen efter en misslyckad sparning. De tidigare testerna för fri projektstart, ändrat mål och återbesök till bilderna gick igenom. [Öppna mockupen](https://bob-boningshuset-prototyp.emelie569197.chatgpt.site/)
+
+## US-004 · Rätt bild där arbetet görs
+
+**Delvis uppfylld i mockup v7 · 1 december 2026.** Vi gav Kim uppgiften att hitta ritningen till **Förbered delarna** och öppna originalet utan att leta i projektbiblioteket. Vi följde även ett eget projekt från ägarens planering till deltagarens byggdag. [Användarberättelsen](user-stories.md#bob-us-004--show-the-right-image-where-the-work-happens)
+
+| Försök | Utfall i mockupen |
+| --- | --- |
+| Öppna våningssängens instruktion utan extra foton | Ägaren såg **Ritning A** vid **Förbered delarna**. Deltagaren öppnade **Fler arbetssteg** från sin byggdag och fick beskedet **Inga bilder kopplade till steget ännu**. Ägarens guide och deltagarens bildlista använder olika underlag. |
+| Öppna uppladdade stegbilder och komma tillbaka | Två uttryckligen kopplade original gick att öppna från deltagarens bildlista efter omladdning. Deras sparade innehåll stämde och återlänken ledde till rätt byggdag. |
+| Återanvänd samma bild i ett eget projekt | Ägaren såg två underlag på ett plansteg och återanvände ett på nästa steg. Inget av stegen gick att nå som Kims tilldelade uppgift. Direktlänken öppnade ägarens redigerbara vy. |
+| Öppna underlag från helgens tilldelade uppgifter | På lördagen visade **Mät toaletten nere** en källmärkt rumsskiss direkt, utan möjlighet att öppna originalet där. På söndagen hade **Måla barnrummet** en länk till rummets plan. Någon vald målbild visades inte vid målningsinstruktionen. |
+| Simulera att ett kopplat original försvinner | Deltagaren såg fortfarande **Kopplad till steget** utan förklaring eller möjlighet att försöka igen. Det andra originalet gick att öppna. |
+
+**Föreslagen ändring.** På **Min uppgift**, visa den bild som hör till den aktuella instruktionen intill instruktionstexten. Låt ett tryck öppna originalet och låt stängning återgå till samma instruktion. Om fler bilder behövs kan de ligga som små bildval. Behåll bildens syfte och original från projektbiblioteket. Rums- och områdesbilder kan visas sekundärt. Om originalet saknas ska det framgå vid just den bilden. Bob har redan mönstret för uppgiftens instruktion och ett separat utrymme för sammanhang i deltagarvyn. [Uppgiftsvyn](../src/pages/TaskDetail.tsx) · [Bildvalet](../src/components/GuideVisuals.tsx) · [Volontärvyn](../src/pages/VolunteerProject.tsx)
+
+**Godkänt vid omtest** när Kim kan gå från **Min byggdag** till en tilldelad uppgift i ett eget projekt, öppna rätt original vid instruktionen och fortsätta där efter omladdning. Prova även två uppgifter som delar en bild, att en koppling tas bort från den ena och att en saknad bild kan skiljas från ett steg som aldrig haft någon bild.
+
+**Testunderlag.** Genomgång i Chrome av ägarens och deltagarens vyer samt isolerade komponenttester mot källversion `ca69cb5`, med simulerad lokal lagring för bland annat saknad originalfil. Behörighet och synk mellan verkliga personer på olika telefoner återstår att prova.
