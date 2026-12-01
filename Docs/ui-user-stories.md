@@ -168,3 +168,28 @@ Båda exemplen provades i Chrome. Automatiska tester verifierade också att arbe
 **Godkänt vid omtest** när Kim kan gå från **Min byggdag** till en tilldelad uppgift i ett eget projekt, öppna rätt original vid instruktionen och fortsätta där efter omladdning. Prova även två uppgifter som delar en bild, att en koppling tas bort från den ena och att en saknad bild kan skiljas från ett steg som aldrig haft någon bild.
 
 **Testunderlag.** Genomgång i Chrome av ägarens och deltagarens vyer samt isolerade komponenttester mot källversion `ca69cb5`, med simulerad lokal lagring för bland annat saknad originalfil. Behörighet och synk mellan verkliga personer på olika telefoner återstår att prova.
+
+## US-004 · Omtest från Kims byggdag
+
+**Uppfylld i den privata mockupen · v8.** Ägaren tilldelade Kim **Prova sängens placering** på söndagen, skrev en instruktion och valde vilken av två projektbilder som skulle visas först. På Kims byggdag syntes projekt och arbetsområde vid uppgiften. Instruktionen, förslagsskissen och det mindre nulägesfotot gick att hitta direkt. Vi öppnade originalet och återkom till samma uppgift efter omladdning. I Chrome på 390 px bredd fick huvudbilden plats utan sidledsskroll.
+
+| Omtest | Vad deltagaren såg |
+| --- | --- |
+| Våningssängens **Förbered delarna** | Samma **Ritning A** som i ägarens guide även utan extra foton. Uppladdade stegbilder fanns som mindre bildval. |
+| Två uppgifter med samma bild | Att ta bort den ena kopplingen påverkade bara den uppgiften. Originalet kunde öppnas från den andra efter omladdning. Saknade bilddata gav ett eget besked och **Försök igen** på den berörda bilden. |
+| Helgens uppgifter | På lördagen kunde Kim läsa WC-skissen i originalstorlek, panorera och stänga den på samma uppgift. Skissens källa och ungefärliga mått fanns kvar. På söndagen syntes den målbild ägaren faktiskt hade valt för målningen. Utan ett val visade uppgiften att en målbild saknades. |
+| Ny dag eller återbud | En gammal länk gav ingen åtkomst till en återlämnad eller flyttad uppgifts bilder. Återanmälan återtilldelade inte uppgiften automatiskt. |
+
+**Omfattning.** Genomgång i Chrome och komponenttester på källversion `18bd976` med lokalt sparade underlag. På 390 px bredd gick WC-ritningen från 336 till 713 px när originalstorlek valdes. Testerna jämförde originalfiler och provade avbruten sparning. Deltagarrollen är simulerad i samma webbläsare. [Öppna mockupen](https://bob-boningshuset-prototyp.emelie569197.chatgpt.site/)
+
+## US-005 · Fortsätta efter ett uppehåll
+
+**Delvis uppfylld i mockup v8.** Vi lämnade två projekt, öppnade appen igen med samma lokala lagring och följde **Fortsätt** från arbetsbänken. Entrévalet, Kims godkända mått och mätplats, projektfotot samt avprickningar i inköps- och kaplistorna gick att hitta igen. [Användarberättelsen](user-stories.md#bob-us-005--return-later-without-losing-the-project-story)
+
+| Perspektiv | Vad som hände | Föreslagen ändring |
+| --- | --- | --- |
+| Enkelhet | Efter kapning öppnade **Fortsätt med våningssängen** det gamla placeringsförslaget. Aktuell byggstatus fanns under **Förhandsvisa byggläget**. | Länka tillbaka till senaste relevanta arbetsläge i det projektet. Ett besök i byggguiden ska inte ensamt ändra projektets formella fas. |
+| Måluppfyllelse | Efter ”Jag vet inte om fönstret går att öppna. Jag behöver mäta först.” visade Bob **Svar lämnat**. Att mätningen återstod syntes först i samtalshistoriken. Även boningshusets översikt bad om båda toalettmåtten efter att nedervåningens mått godkänts. | Visa vad som återstår utifrån sparade uppgifter. Låt ägaren rätta eller avsluta en öppen punkt. Projektets sammanfattning ska följa aktuella beslut och mått. |
+| Stil och igenkänning | Exempelprojektet hade en bild på **Fortsätt**. Ett eget projekt med ett sparat nulägesfoto fick ett kort med enbart text. | Använd en igenkännbar projektbild, projektnamnet och en konkret nästa handling på befintligt kort. Behåll **Från Bob** som ingång till meddelanden i andra projekt. |
+
+**Godkänt vid omtest** när ägaren kan återvända efter projektbyte, känna igen rätt projekt och med ett tryck öppna den påbörjade uppgiften eller den kvarstående frågan. Prova även när det saknas ett foto och när en öppen fråga hör till ett annat projekt. Verklig synk mellan telefoner och längre tids lagring återstår att verifiera.
