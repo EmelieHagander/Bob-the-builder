@@ -85,3 +85,19 @@ Vi valde ett foto till ett byggsteg och tryckte **Spara** igen i samma dialog ef
 **Prova igen så här.** Samma valda fil ska kunna sparas igen efter båda sorternas avbrott. Efter omladdning ska deltagaren hitta ett foto på rätt steg och ägaren se att uppladdningen är klar. [Formulärets sparknapp](https://github.com/EmelieHagander/Bob-the-builder/blob/bfbc079e7e26aaf19892db25052ba40584ef8f6c/src/components/ProjectImages.tsx#L60-L65) · [Hantering av bild-id](https://github.com/EmelieHagander/Bob-the-builder/blob/bfbc079e7e26aaf19892db25052ba40584ef8f6c/src/data/projectFiles.ts#L107-L130)
 
 **Så testades det.** Mobilprototypen (`2121216`) provades i Chrome och med isolerade meny- och formulärtester. Mått, inköp och anmälningar var fiktiva. Ägare och deltagare kunde dela tillstånd i samma webbläsare. Med separat lagring såg ägaren enbart de gamla skissmåtten. Två personer på varsin telefon och deras spontana menyval återstår att prova. Prototypen har bara lördagen i matvyn. Tvådagarsfallet och fotoförsöken kördes därför separat mot Bobs klientkod (`bfbc079`) med simulerade data och lagring.
+
+## Första projektet från foto och egna ord
+
+**1 december 2026 · Mockup v4 · BOB-US-001 · Utfallet blev stopp efter projektskapandet.** En nybörjare vill få plats att leka i barnrummet genom att bygga en våningssäng. Hon vill visa rummet och komma igång innan hon vet vilka mått som behövs. Det här prövar första steget mot Bobs främsta mål, från idé till genomfört bygge utan förkunskaper. [Användarberättelsen och de fyra acceptanskriterierna](user-stories.md#bob-us-001--start-a-project-from-photos-and-plain-language)
+
+| Försök i Chrome | Vad gick att se? |
+| --- | --- |
+| Öppna **Prova utan projekt → Skapa första projektet**. | Starten frågade ”Vad vill du bygga?”. Nästa vy hade ett enda fält, **Projektnamn**. Meningen ”Jag vill bygga en våningssäng och få plats att leka på golvet” gick att spara där. |
+| Visa Bob hur rummet ser ut och be om hjälp i samma projekt. | Projektet visade sin titel, kvittensen och **Mina projekt**. Det saknades en plats för ett nulägesfoto eller ett meddelande till Bob. **Från Bob** visade de befintliga exempelprojekten. Fotovägen via registret hörde till våningssängens redan förberedda byggsteg. |
+| Lämna projektet, ladda om listan och öppna det igen. | Titeln fanns kvar. Användaren kom tillbaka till samma kvittens. |
+
+Ett foto gick aldrig att lämna i det nya projektet. Därför återstår att prova om originalet bevaras, om Bob använder bilden och målet tillsammans och om han lämnar okända mått öppna. Testet kördes i en lokal kopia av den publicerade prototypen (`800aa31`) med fiktiva projektuppgifter.
+
+**Prioritera nästa projektsida.** Öppna det nyskapade projektet med **Vad vill du bygga?**, plats för ett nulägesfoto och **Skicka till Bob**. Vid återkomst ska idén, fotot och Bobs nästa steg ligga tillsammans. Appkoden har redan ett idéfält som öppnar ett utkast och en projektchatt som kan skicka text och bilder tillsammans. De granskades i källkod. [Projektstarten](../src/components/ProjectStart.tsx) · [Projektchatten](../src/components/AskBob.tsx)
+
+**Godkänt vid omtest** när ägaren kan beskriva målet, skicka ett foto och öppna samma original efter omladdning. Bob ska kunna hjälpa utifrån den sparade idén och ge ett begripligt nästa steg. Om ett mått behövs ska han kunna be om just det och låta värdet stå öppet tills någon har mätt.
