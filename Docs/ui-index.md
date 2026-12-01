@@ -43,6 +43,14 @@ Review the next mockup against the [five accepted outcomes](user-stories.md#prod
 
 Use the [domain dictionary](domain-dictionary.md) to distinguish a physical room from an optional work area. A small project can have steps directly under the project. Buildings and measured room records remain useful across projects. For the next workshop, compare what the owner, helper and food coordinator each need to see first, and which actions should stay in the same place across views.
 
+### Role walkthrough (2026-12-01)
+
+Read the [original personas and their jobs](Mockups%20and%20initial%20plans/BuildCoord_PRD.md#5-user-personas) alongside the [current personas](user-stories.md#personas) and stories BOB-US-040–048. On the same build day, an experienced helper with an assignment needs the drawing, crew and material readiness. A newcomer with no assignment needs a suitable first task and someone to meet. Try both routes from the invitation before choosing the tabs.
+
+**A date gets lost on two routes.** [Event detail](../src/pages/EventDetail.tsx) opens `/today?mine=1` and `/food` without carrying the selected build day. [Today](../src/pages/Today.tsx) prioritises the next event. [Food](../src/pages/Food.tsx) reads meals, people and dietary notes without receiving the selected event. This finding comes from source review.
+
+**Phone walkthrough to try.** Schedule Saturday and Sunday with different helpers. While Saturday is still upcoming, open Sunday, then open “See my tasks” and “Food & allergies”. Each destination should show Sunday’s date and the work or attendees for that day. When a Sunday lunch guest cancels, the food coordinator should see which portions need adjusting, including any affected dietary requirement. Saturday’s plan should still be intact.
+
 ## Surface anatomy
 
 ### App shell
