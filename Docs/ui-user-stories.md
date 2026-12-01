@@ -107,3 +107,19 @@ Ett foto gick aldrig att lämna i det nya projektet. Därför återstår att pro
 I [den privata mockupen](https://bob-boningshuset-prototyp.emelie569197.chatgpt.site) räcker ett projektnamn för att börja. Ägaren kan välja byggnad senare, skriva målet med egna ord och välja vilka foton som följer med vid **Skicka till Bob**. Foton som väljs bort finns kvar i projektets galleri. Vyn **Från Bob** visar vilket projekt som väntar på ägarens svar.
 
 **Testat i webbläsare den 1 december 2026.** Ett namngivet våningssängsprojekt skapades utan byggnad eller mått. Idén och fotoavvalet fanns kvar efter omladdning. När provfotot valdes igen och idén skickades gick det att öppna samma original från projektet, svara på frågan om sängens placering och koppla Boningshuset i efterhand. Ett separat regressionstest kontrollerade att senare tillagda foton lämnar det skickade bildurvalet intakt. Bob visar ett exempelsvar och mockupen sparar ändringar i den egna webbläsaren.
+
+## Nuläge och ändrat mål i samma projekt
+
+**US-002 · Test i mockup v5, 1 december 2026 · Delvis uppfylld.** En ägare visar barnrummet för Bob. Skrivbordet står vid fönstret. Hon vill först ha våningssängen längs långväggen och ändrar sig sedan till kortväggen för att kunna öppna fönstret. Testet kördes i Chrome i en kopia av den publicerade mockupen (`c26f296`) med ett provfoto och en befintlig förslagsskiss. [Berättelse och acceptanskriterier](user-stories.md#bob-us-002--keep-current-state-separate-from-desired-state)
+
+| Försök | Vad ägaren såg |
+| --- | --- |
+| Lägg in ett foto av nuläget och en ritad målbild. | Båda låg under **Nulägesfoton** vid uppladdningen. **Bifoga till Bob** gick att ändra för varje bild. Bildens syfte gick inte att ändra. |
+| Beskriv både rummet och önskemålet med egna ord. | Observationen om skrivbordet och önskemålet om långväggen hamnade tillsammans under **Ditt mål**. Bob visade en exempelfråga om vad som behöver gå att öppna vid sängen. |
+| Be att få sängen längs kortväggen och ladda om. | Kortväggen syntes under **Ditt svar**, medan **Ditt mål** fortfarande angav långväggen. Originalen fanns kvar och provfotot gick att öppna i galleriet. |
+
+En separat komponentkörning med simulerad lagring gav samma bildklassning för en monteringsanvisning. Entréexemplet visade ett mönster att återanvända. Där går det att skilja befintlig veranda från streckad föreslagen ytterkant även efter ett ägarbeslut. Någon ny AI-bild genererades inte i provet. Hur en genererad skiss märks och hålls skild från utfört arbete återstår att verifiera.
+
+**Föreslagen UI-ändring.** Behåll fri projektstart och det skickade originalmeddelandet. Låt det aktuella målet kunna ändras på projektsidan. Visa observationen under **Så ser det ut i dag** och gällande önskemål under **Det vill du göra**. Ett foto som tas för att visa rummet får nuläge som förval. På bilder och anteckningar ska ägaren kunna se och korrigera syftet, exempelvis nuläge, förslag eller bygginstruktion. Bildens syfte och vilka bilder som bifogas till Bob är oberoende val. Ett uttryckligt val av ett förslag hör till lösningsbeslutet. Det gör inte skissen till dokumentation av genomfört arbete. [Underlagens befintliga syften](media-and-steps.md#image-lifecycle-and-recovery) · [Förval utifrån var en bild läggs till](../src/components/ProjectImages.tsx)
+
+**Godkänt vid omtest** när ägaren direkt efter återbesök kan peka ut vad som finns vid fönstret, vilken vägg som gäller nu och vilket underlag som visar förslaget. En bygginstruktion ska gå att känna igen vid sitt arbetssteg. Det första meddelandet och ursprungsfotot ska fortfarande gå att öppna.
