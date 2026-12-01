@@ -206,3 +206,20 @@ Båda exemplen provades i Chrome. Automatiska tester verifierade också att arbe
 | Ägaren växlar mellan egna projekt | **Fortsätt** använde projektets sparade originalfoto. Ett projekt utan foto visade namn och nästa handling. Projekt med samma namn behöll sina egna arbetssteg. |
 
 **Testat** i Chrome på mobilbredd (375 px tillgänglig innehållsbredd) och i sju automatiserade återbesöksscenarier. Ett tidigare sparat v8-svar gick att återuppta och förblev avslutat efter nästa omladdning. Tidigare kontroller för US-001–004 passerade också. Mockupen sparar i samma webbläsare. Synk mellan enheter och längre tids lagring återstår att verifiera. Källversion `e572823`. [Öppna mockupen](https://bob-boningshuset-prototyp.emelie569197.chatgpt.site/)
+
+## US-006 · Be om underlaget som saknas
+
+**Delvis uppfylld i mockup v9.** Som projektägare frågade vi om ett 180 cm högt skåp får plats under balken i hallen. Höjden där skåpet ska stå var okänd. Vi provade uppskattning och uppmätt värde i två separata testprojekt. Siffrorna är testdata. [Användarberättelsen](user-stories.md#bob-us-006--ask-for-missing-evidence-instead-of-guessing)
+
+| Situation | Observerat i v9 | Vad UI:t behöver visa |
+| --- | --- | --- |
+| Ägaren vill veta om höjden räcker | Bob frågade vilken del av platsen ägaren ville börja med. Varken det saknade höjdmåttet eller ändpunkterna framgick. | En konkret begäran i **Nästa steg**: ”Mät från färdigt golv till balkens undersida där skåpet ska stå i hallen.” |
+| Ägaren svarar ”cirka 190 cm” och anger att måttet är en gissning | **Svaret är lämnat till Bob** visades. Ingen aktiv mätfråga syntes. Bob gav inget felaktigt passformsbesked. | Behåll uppskattningen med sin källa och visa att höjden behöver mätas för att bedöma passformen. Låt frågan fortsätta synas vid återbesök. |
+| Ägaren lämnar 1 845 mm med plats och ändpunkter | Svaret fanns i **Tidigare samtal** efter återbesök, medan **Så ser det ut i dag** fortfarande visade ”Nuläge saknas”. | Ta emot värdet direkt på frågan, visa det som ägarens fältmått på rätt plats och återknyt till höjdfrågan. |
+| Ägaren kompletterar en öppen punkt med ett foto | Originalfilen gick att öppna i rätt projekt. Punkten saknade koppling till bilden och kunde markeras klar utan att något underlag lämnats. | Låt ägaren välja ett befintligt foto eller ta ett nytt på en fråga där en bild hjälper. En avprickning kan avsluta en påminnelse och ett mätvärde behöver en källa. |
+
+**Det som redan fungerar.** För toaletten nere bad deltagarvyn om längd och bredd i millimeter mellan färdiga väggytor samt mätplats. En ofullständig rapport fick ett konkret felmeddelande. Den fullständiga rapporten kom till rätt rum för ägarens granskning. Toaletten uppe behöll sin tidigare status. Samma arbetssätt kan användas för en enskild fråga i ett eget projekt.
+
+**Prioritering inför omtest.** Återanvänd **Kvar att göra**, projektets bilder och **Fortsätt** från US-003–005. Visa en primär handling för det underlag som behövs. Behåll den enkla projektstarten från US-001. En uppskattning får bära en preliminär skiss, medan beslut som kräver ett uppmätt värde förblir öppna. [Projektets fakta och källor](project-facts.md)
+
+**Testomfattning.** Hallskåpet provades i Chrome på 375 px innehållsbredd. Ett separat beteendetest av mockupens kod prövade en bokhylla i kontoret, fotokopplingen och WC-rapporten med simulerad lokal lagring. Källversion `e572823`. Bobs svar i mockupen är lokala exempelsvar. [Öppna mockupen](https://bob-boningshuset-prototyp.emelie569197.chatgpt.site/)
