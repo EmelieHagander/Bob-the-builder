@@ -285,3 +285,16 @@ Båda exemplen provades i Chrome. Automatiska tester verifierade också att arbe
 **Samspel med tidigare beslut.** En primär handling i **Kvar att göra** räcker även för fler mått. Huvudappens ritningsflöde bedömer redan varje krav, dess källor och om det blockerar leveransen. Dagens projektvy för ritningsbeställningar visar blockerande luckor och länkar till projektets eller områdets måttregister. Den föreslagna listan kan använda bedömningen och öppna rätt mätpost direkt. [Underlag för ritningsbeställningar](cad-adapter.md#drawing-intake-and-complements--september-29-contract) · [Dagens projektvy på main](https://github.com/EmelieHagander/Bob-the-builder/blob/main/src/components/DrawingRequests.tsx#L22-L37)
 
 **Testomfattning.** Klicktest i Chrome på 375 px innehållsbredd med ett eget hallprojekt och det valda entréförslaget, 2 december 2026. Kompletterande beteendetester täckte en köksritning, byte av mätplats och återbesök efter omladdning. Källversion `b152017`. Siffrorna för hallskåpet och nischen är testvärden. Huvudappens ritningsflöde granskades i kod och dokumentation.
+
+## US-008 · Omtest av mätlistan
+
+**Godkänt i mockup v12 för de provade leveranserna.** Projektet och entréritningen visar vad som återstår för den valda leveransen. Varje mätpunkt anger plats och ändpunkter och kan sparas separat. Arbetsbänkens **Fortsätt** återöppnar listan. **Klara mått** visar källorna och **Bra att ha** samlar de valfria måtten.
+
+| Prov | Resultat |
+| --- | --- |
+| Förslag A, entréritning | Dörrkarmens dokumenterade ytterbredd på 980 mm räknades direkt. För dörrens placering visades ändpunkterna från fasadens vänstra ytterhörn sett utifrån till dörrkarmens vänstra ytterkant. En uppskattning på 310 mm lämnade en obligatorisk rad öppen. Fältmåttet 322 mm avslutade den. Uppskattningen fanns kvar i historiken och den valfria karmhöjden kunde lämnas tom. |
+| Hallskåpet, frontvy | I det sparade projektet från v11 återanvändes fältmåttet 1 845 mm vid ytterdörren när ägaren frågade ”Vilka mått behöver du för det valda förslaget?”. Nischens fria bredd återstod och djupet låg under **Bra att ha**. I mobilprovet gav 892 mm uppmätt bredd klart mätunderlag för frontvyn. |
+| Samma skåp, kaplista | När ägaren bad om en kaplista för samma skåp följde rätt plats och båda kända måtten med. Djup och skivtjocklek blev obligatoriska. Efter ett fältmått på 480 mm för djupet och en omladdning ledde **Fortsätt** direkt till skivtjockleken. |
+| Byten och rättelser | Byte av mätplats, flera korta byten av leverans, lösningsval A/B och formulär från en gammal flik testades i modellen. Två möjliga källposter krävde ett uttryckligt val. Om ett fältmått rättades till okänt öppnades raden igen. En tillhörande uppgift eller bild kunde fortfarande följas upp separat. |
+
+**Verifierat 2 december 2026.** Klicktest i Chrome på 375 px innehållsbredd för entrén och hallskåpet. Beteendetester omfattade även skillnaden mellan **behöver** och **över dörren**, kökets monteringsritning, en avgränsad beräkning av nettoväggyta och tidigare arbetsflöden från US-001–007. Källversion `aa08f0c`. Exemplen använder lokala testvärden. Färdiga mått avser underlaget för nästa leverans. [Öppna entréns ritning](https://bob-boningshuset-prototyp.emelie569197.chatgpt.site/#entreritning)
