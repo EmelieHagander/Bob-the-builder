@@ -223,3 +223,17 @@ Båda exemplen provades i Chrome. Automatiska tester verifierade också att arbe
 **Prioritering inför omtest.** Återanvänd **Kvar att göra**, projektets bilder och **Fortsätt** från US-003–005. Visa en primär handling för det underlag som behövs. Behåll den enkla projektstarten från US-001. En uppskattning får bära en preliminär skiss, medan beslut som kräver ett uppmätt värde förblir öppna. [Projektets fakta och källor](project-facts.md)
 
 **Testomfattning.** Hallskåpet provades i Chrome på 375 px innehållsbredd. Ett separat beteendetest av mockupens kod prövade en bokhylla i kontoret, fotokopplingen och WC-rapporten med simulerad lokal lagring. Källversion `e572823`. Bobs svar i mockupen är lokala exempelsvar. [Öppna mockupen](https://bob-boningshuset-prototyp.emelie569197.chatgpt.site/)
+
+## US-006 · Omtest av saknade underlag
+
+**Godkänt i mockup v10 för de provade mått- och fotofrågorna.** Ägaren kan gå från sitt första meddelande till en konkret begäran i **Kvar att göra**, lämna underlaget där och återvända till resultatet via **Fortsätt**.
+
+| Prov | Resultat |
+| --- | --- |
+| Hallskåpet, 180 cm högt | Bob bad om höjden från färdigt golv till balkens undersida där skåpet ska stå i hallen. Ägarens tidigare uppskattning på cirka 190 cm stod kvar som uppskattning. Mätfrågan syntes på arbetsbänken. |
+| Fältmått och rättelse | Ägarens 184,5 cm gav 1 845 mm i hallens nuläge med källa och ändpunkter. Skillnaden blev 45 mm på höjden. Vid rättelse till 190 cm uppskattat försvann beskedet om marginal, frågan öppnades på nytt och det tidigare måttet fanns i historiken. |
+| Otillräckligt underlag | Ett foto, ett mått från ett annat rum och måttet på själva skåpet lämnade den fria höjden öppen. Kontrollfall med intervall och negativa tal gav inget passformsbesked. |
+| Fönsterkarmens foto | Ett eget original kunde läggas till direkt på frågan, öppnas igen och väljas från projektets bilder. Att ta bort sista kopplingen öppnade fotofrågan på nytt. Originalet fanns kvar i galleriet. |
+| Återbesök och äldre projekt | De två lokala hallskåpsprojekten från v9 gick att öppna i Chrome. Uppskattning och uppmätt värde återfick rätt status utan att ägaren behövde skriva om sitt tidigare svar. |
+
+**Verifierat 2 december 2026.** Klicktest i Chrome med 375 px tillgänglig bredd. Kompletterande beteendetester täckte sparfel och nytt försök, originalfiler i två projekt, en vanlig påminnelse från US-005 och nedre toalettens rapport och granskning. Källversion `afad762`. Mockupen använder lokala exempelsvar och sparar i webbläsaren. [Öppna mockupen](https://bob-boningshuset-prototyp.emelie569197.chatgpt.site/)
