@@ -252,3 +252,16 @@ Båda exemplen provades i Chrome. Automatiska tester verifierade också att arbe
 **Samspel med tidigare beslut.** Behåll **Lämna mått** som kortaste vägen från US-006. Låt den och **Lägg till mått** använda Bobs befintliga måttregister. Det har stöd för uppmätt, enligt specifikation, uppskattat och okänt, valfri källbild och versionshistorik. Ett okänt mått har inget siffervärde. Barnrummets jämförelse mellan originalritning och fältmått visar redan båda källorna sida vid sida i mockupen. [Måttregistret](project-facts.md#canonical-records-and-history) · [Befintligt formulär på main](https://github.com/EmelieHagander/Bob-the-builder/blob/main/src/pages/ProjectFacts.tsx#L187-L201)
 
 **Testomfattning.** Genomgång i Chrome på 375 px innehållsbredd samt kompletterande beteendetester i mockup v10, källversion `afad762`. Köks- och hallmåtten ovan är lokala testvärden. Jämförelsen med huvudappen bygger på dess kod och dokumentation.
+
+## US-007 · Omtest av mått och källor
+
+**Godkänt i mockup v11 för de provade flödena.** Från **Så ser det ut i dag** eller ett arbetsområde kan ägaren välja **Lägg till mått** redan innan den första frågan till Bob. **Lämna mått** på en fråga skriver till samma mätpost. Varje version behåller värde, ursprunglig enhet, källa och eventuell källbild. **Okänt** går att spara utan siffra.
+
+| Prov | Resultat |
+| --- | --- |
+| Hallskåpet och leverantörens ritning | I det sparade v10-projektet visas 1 845 mm med källan **Leverantörens ritning**. Bob ber fortfarande om höjden på plats. Ett separat svar där snickaren uttryckligen mätt behåller snickaren som uppgiftslämnare. |
+| Två balkar i hallen | Ett fältmått vid ytterdörren ger bara besked om skåpets höjd där. Att flytta skåpet till fönstret öppnar en egen fråga. Återgång till en säkert identifierad plats hittar dess tidigare mått. Ett äldre mått som lika gärna kan gälla endera balken finns kvar med **Mätplatsen är oklar** tills ägaren väljer rätt. |
+| Köksöppningen | Skåpets 600 mm från produktbladet och öppningens fotouppskattning på 60 cm sparades som två mätposter. Ett fältmått på 587 mm uppdaterade öppningen. Under **Tidigare mått** gick det att öppna originalfotot bakom uppskattningen. Produktbredden stod kvar på 600 mm. |
+| Återbesök och samtidiga ändringar | Ett områdesanknutet mått gick att spara som **Okänt**. Ett gammalt formulär eller fritextsvar från en annan flik kunde inte ge en ny balk det gamla måttet. Sparfel gav möjlighet till nytt försök. Tidigare revisioner gick att nå efter målbyte. |
+
+**Provades 2 december 2026.** De två sparade hallprojekten, kökets register och områdets okända mått klicktestades i Chrome på mobilbredd. Kompletterande tester täckte källtilldelning, originalfiler, äldre data, samtidiga ändringar och arbetsflödena från US-001–006, inklusive barnrummets jämförelse och nedre toalettens rapport. Källversion `b152017`. Testvärdena sparas i mockupens webbläsare. [Öppna mockupen](https://bob-boningshuset-prototyp.emelie569197.chatgpt.site/)
