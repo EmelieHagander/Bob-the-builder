@@ -265,3 +265,23 @@ Båda exemplen provades i Chrome. Automatiska tester verifierade också att arbe
 | Återbesök och samtidiga ändringar | Ett områdesanknutet mått gick att spara som **Okänt**. Ett gammalt formulär eller fritextsvar från en annan flik kunde inte ge en ny balk det gamla måttet. Sparfel gav möjlighet till nytt försök. Tidigare revisioner gick att nå efter målbyte. |
 
 **Provades 2 december 2026.** De två sparade hallprojekten, kökets register och områdets okända mått klicktestades i Chrome på mobilbredd. Kompletterande tester täckte källtilldelning, originalfiler, äldre data, samtidiga ändringar och arbetsflödena från US-001–006, inklusive barnrummets jämförelse och nedre toalettens rapport. Källversion `b152017`. Testvärdena sparas i mockupens webbläsare. [Öppna mockupen](https://bob-boningshuset-prototyp.emelie569197.chatgpt.site/)
+
+## US-008 · Mätlista inför nästa ritning eller beräkning
+
+**Delvis uppfylld i mockup v11.** Ägaren kan spara ett enskilt mått och återanvända det för samma mätplats. När ägaren ber om en viss ritning eller beräkning framgår det fortfarande inte vilka mått som krävs för just den leveransen, vilka som är valfria och vad som återstår. [Användarberättelsen](user-stories.md#bob-us-008--give-me-the-measurement-checklist-for-the-next-deliverable)
+
+| Prov | Observerat i v11 |
+| --- | --- |
+| Hallskåp vid ytterdörren, måttsatt frontvy | Jag sparade 1 845 mm från färdigt golv till balkens undersida innan jag bad om ritningen. I frågan ”Vilka mått behöver du för det valda förslaget?” tolkades slutet av **behöver** som platsordet **över**. Bob lade till ”över du för det valda förslaget” i mätplatsen och bad mig välja den sparade höjden igen. Efter mitt val visades 45 mm till godo för det 1 800 mm höga skåpet. |
+| Samma skåp och plats, byte till kaplista | Målet ändrades till kaplista. Nästa besked gällde fortfarande bara de 45 millimetrarna i höjd. I ett kompletterande prov stod nischens uppskattade bredd på 90 cm kvar i registret. Projektet visade varken om bredden behövde verifieras för leveransen eller hur många mått som återstod. |
+| Entrén, valt förslag A | Under **Ritning och underlag** fanns karmbredden 980 mm och beskedet att dörrens placering behöver mätas. Ägaren kunde öppna förslaget eller be om ändring. Ritningsvyn angav inga mätpunkter och erbjöd ingen väg att lämna måttet. [Entréns ritning i mockupen](https://bob-boningshuset-prototyp.emelie569197.chatgpt.site/#entreritning) |
+
+**Prioritering inför omtest**
+
+1. Visa en rad på projektet och den valda ritningen, exempelvis **Förslag A · 1 mått kvar till entréritningen**. Tryck öppnar obligatoriska mått med plats och ändpunkter. Visa **Lämna mått** på den första öppna raden. Lägg valfria mått under **Bra att ha**, utanför antalet som återstår.
+2. Låt varje rad använda mätposten och källan från US-007. Ett tillräckligt fältmått på rätt plats räknas direkt. En ritningsuppgift kan räcka för en produktdimension medan dagens fria öppning kan kräva en kontroll på plats. Rätta tolkningen av **behöver** och prova även en verklig platsfras som **över dörren**.
+3. Spara en rad i taget och visa nästa öppna rad via **Fortsätt** vid återbesök. Vid byte av förslag, placering eller leverans bedöms behoven på nytt. När alla obligatoriska värden finns kan Bob visa **Måtten för ritningen är klara**. Ritningens egen granskning och status följer därefter sitt vanliga flöde.
+
+**Samspel med tidigare beslut.** En primär handling i **Kvar att göra** räcker även för fler mått. Huvudappens ritningsflöde bedömer redan varje krav, dess källor och om det blockerar leveransen. Dagens projektvy för ritningsbeställningar visar blockerande luckor och länkar till projektets eller områdets måttregister. Den föreslagna listan kan använda bedömningen och öppna rätt mätpost direkt. [Underlag för ritningsbeställningar](cad-adapter.md#drawing-intake-and-complements--september-29-contract) · [Dagens projektvy på main](https://github.com/EmelieHagander/Bob-the-builder/blob/main/src/components/DrawingRequests.tsx#L22-L37)
+
+**Testomfattning.** Klicktest i Chrome på 375 px innehållsbredd med ett eget hallprojekt och det valda entréförslaget, 2 december 2026. Kompletterande beteendetester täckte en köksritning, byte av mätplats och återbesök efter omladdning. Källversion `b152017`. Siffrorna för hallskåpet och nischen är testvärden. Huvudappens ritningsflöde granskades i kod och dokumentation.
