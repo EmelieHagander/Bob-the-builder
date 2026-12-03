@@ -76,6 +76,7 @@
 | function difficulty / scope buckets / first vertical slice | `Docs/function-scope.md` |
 | original product intent and personas | `Docs/Mockups and initial plans/BuildCoord_PRD.md` |
 | frontend/UI conventions | `Docs/ui-index.md` + `.claude/agents/vera.md` |
+| mobile UI workshop: user stories, priorities and usability tests (Swedish) | [UI guide](ui-user-stories.md) |
 | documentation placement/precedence | `.claude/agents/archie.md` and `Docs/index.md` |
 | data model, live/mock modes, auth membership | `db/README.md` + `src/data/database.ts` |
 | existing construction/version relationships versus remaining schema and workflow gaps | [Database authority assessment](../db/README.md#construction-data-authority-and-remaining-extensions) — deployed bounded changes and typed drawing lineage; remaining targeted extensions |

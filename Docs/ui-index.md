@@ -28,6 +28,31 @@ Current implementation anchors:
 - Phase UI should use text/icon + mostly neutral/brand treatment so lifecycle phase does not compete with readiness/blocker colors.
 - The original `Docs/Mockups and initial plans/bob-the-builder.html` is a historical style/composition anchor, not a pixel or behavior specification.
 
+## Boningshuset navigation workshop (2026-11-30)
+
+**Design notes.** The owner recognises projects by their pictures and usually returns to work already in progress. With several projects open, she also wants to find Bob’s messages and see which ones need her reply. A participant may enter one shared project directly. The proposed overview and project page cover those two entry points. The bottom menu, its labels and whether it changes with context are still open.
+
+The [Swedish story-to-UI guide](ui-user-stories.md) maps these situations to what people see first, what they can do and how the next person sees the result. It also gives mobile test scenarios and a way to compare menu labels.
+
+Review the next mockup against the [five accepted outcomes](user-stories.md#product-mandate--2026-09-24) and the [existing work modes](#core-work-modes). Walk through these examples on a phone:
+
+| Starting situation | What the person should be able to finish |
+| --- | --- |
+| A first-time builder asks for a bunk bed. | Give Bob the idea and room photos. Follow his proposal through a drawing, material needs, cuts and illustrated work. Record what was actually built. Either the builder or Bob can attach a picture or drawing to the step where it will be used. |
+| An owner returns to Boningshuset with several projects running. | Recognise the right project by its picture, see which question needs a decision and pick up the affected step. Open a room from the drawing. Follow the VVS work area across both toilets, or find both VVS and surface finishes in the downstairs toilet. Keep its estimated dimensions visible until someone measures it. |
+| A helper opens a build-day invitation and later has to cancel. | Find the time, room, task, teammate and current instructions directly. The organiser can see which skill and shift need cover, adjust the schedule and carry unfinished work to the next day. |
+| The food coordinator prepares Saturday lunch. | See who is coming, check dietary needs, update portions and tick off the food shopping. A change in attendance should be traceable from the day plan to the meal. |
+
+Use the [domain dictionary](domain-dictionary.md) to distinguish a physical room from an optional work area. A small project can have steps directly under the project. Buildings and measured room records remain useful across projects. For the next workshop, compare what the owner, helper and food coordinator each need to see first, and which actions should stay in the same place across views.
+
+### Role walkthrough (2026-12-01)
+
+Read the [original personas and their jobs](Mockups%20and%20initial%20plans/BuildCoord_PRD.md#5-user-personas) alongside the [current personas](user-stories.md#personas) and stories BOB-US-040–048. On the same build day, an experienced helper with an assignment needs the drawing, crew and material readiness. A newcomer with no assignment needs a suitable first task and someone to meet. Try both routes from the invitation before choosing the tabs.
+
+**A date gets lost on two routes.** [Event detail](../src/pages/EventDetail.tsx) opens `/today?mine=1` and `/food` without carrying the selected build day. [Today](../src/pages/Today.tsx) prioritises the next event. [Food](../src/pages/Food.tsx) reads meals, people and dietary notes without receiving the selected event. This finding comes from source review.
+
+**Phone walkthrough to try.** Schedule Saturday and Sunday with different helpers. While Saturday is still upcoming, open Sunday, then open “See my tasks” and “Food & allergies”. Each destination should show Sunday’s date and the work or attendees for that day. When a Sunday lunch guest cancels, the food coordinator should see which portions need adjusting, including any affected dietary requirement. Saturday’s plan should still be intact.
+
 ## Surface anatomy
 
 ### App shell
