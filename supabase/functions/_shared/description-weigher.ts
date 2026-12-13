@@ -18,6 +18,10 @@ export interface WeigherOptions {
   callModel: ModelCall; hasAccess: () => Promise<boolean>; deadline: number
   /** Durable jobs continue in a fresh segment instead of skipping the weigh. */
   yieldSegment?: () => never
+  /** Records a value in the turn journal so a resumed claim reuses it. The
+   * writer recovers this weigher's own commit on resume, so the live receipt
+   * list would change the model input and stop the turn (continuation_changed). */
+  freeze?: <T>(key: string, value: () => T) => Promise<T>
 }
 export type WeigherOutcome = 'skipped' | 'unchanged' | 'saved' | 'rejected' | 'failed'
 
@@ -32,12 +36,14 @@ export async function weighProjectDescription(opts: WeigherOptions): Promise<Wei
   try {
     const current = await opts.read()
     if (!current) return 'failed'
+    const listSaved = () => receipts.slice(-24).map(r => ({ dataset: r.dataset, label: clip(r.label, 120), operation: r.operation }))
+    const saved = opts.freeze ? await opts.freeze('description-weigher:saved', listSaved) : listSaved()
     const input = {
       max_characters: PROJECT_DESCRIPTION_MAX,
       project: { name: current.project.name, type: current.project.type, phase: current.project.phase, description: current.project.description },
       plan: current.plan.slice(0, 40),
       turn: { request: clip(opts.message, 4000), answer: clip(opts.answer, 4000),
-        saved: receipts.slice(-24).map(r => ({ dataset: r.dataset, label: clip(r.label, 120), operation: r.operation })) },
+        saved },
     }
     let text: string | undefined, feedback: Record<string, unknown> | undefined
     for (let attempt = 0; attempt < 2 && text === undefined; attempt++) {

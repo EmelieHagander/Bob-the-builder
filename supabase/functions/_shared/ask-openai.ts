@@ -141,6 +141,8 @@ export async function answerWithOpenAi(opts: {
   }
   const memo = async <T>(stream: string, input: unknown, work: (identity?: JournalIdentity) => Promise<T>, reserve = 0, signal?:AbortSignal): Promise<T> =>
     journal ? journal.run(stream, input, work, reserve, signal) : work()
+  // A weigher's turn summary is fixed when first read; see plan-weigher.ts.
+  const freezeInJournal = <T>(key: string, value: () => T): Promise<T> => memo('snapshot:' + key, {}, async () => value())
   const checkpointed = <T extends (...args:any[])=>any>(read:T) => Object.assign(read,{checkpointed:!!journal})
   const rpc = async (name: string, args: Record<string, unknown>, signal: AbortSignal) => {
     const { p_generation: _generation, ...stable } = args
@@ -1419,7 +1421,7 @@ export async function answerWithOpenAi(opts: {
   // Owner decision 2026-11-02: published role → a nano turn keeps the description tight.
   const weighDescription = writer && aiCatalog.manifest().definitions.some(row => row.prompt_key === 'role.' + DESCRIPTION_WEIGHER_ROLE)
     ? (answer: string) => weighProjectDescription({ projectId: opts.projectId, userId: opts.userId, message: opts.message, answer, writer, callModel, hasAccess, deadline,
-      ...(journal ? { yieldSegment: (): never => { throw new BobContinuation('yield', 'segment_wall') } } : {}),
+      ...(journal ? { yieldSegment: (): never => { throw new BobContinuation('yield', 'segment_wall') }, freeze: freezeInJournal } : {}),
       read: () => memo('description:read', {}, async () => {
         const project = await client.from('projects').select('name,type,phase,description,updated_at').eq('id', opts.projectId).abortSignal(AbortSignal.timeout(10000)).maybeSingle()
         if (project.error || !project.data) return null
@@ -1436,7 +1438,7 @@ export async function answerWithOpenAi(opts: {
   // Owner decision 2026-11-15: published role → a nano turn keeps the plan in step with saved work.
   const weighPlan = writer && aiCatalog.manifest().definitions.some(row => row.prompt_key === 'role.' + PLAN_WEIGHER_ROLE)
     ? (answer: string) => weighPlanProgress({ userId: opts.userId, message: opts.message, answer, writer, callModel, hasAccess, deadline,
-      ...(journal ? { yieldSegment: (): never => { throw new BobContinuation('yield', 'segment_wall') } } : {}),
+      ...(journal ? { yieldSegment: (): never => { throw new BobContinuation('yield', 'segment_wall') }, freeze: freezeInJournal } : {}),
       read: async () => {
         const { data, error } = await readRpc('read_plan_progress_context', { p_project: opts.projectId })
         return error || !data ? null : data as PlanProgressContext

@@ -23,6 +23,10 @@ export interface PlanWeigherOptions {
   read: () => Promise<PlanProgressContext | null>
   callModel: ModelCall; hasAccess: () => Promise<boolean>; deadline: number
   yieldSegment?: () => never
+  /** Records a value in the turn journal so a resumed claim reuses it. The
+   * writer recovers this weigher's own commit on resume, so the live receipt
+   * list would change the model input and stop the turn (continuation_changed). */
+  freeze?: <T>(key: string, value: () => T) => Promise<T>
 }
 export type PlanWeigherOutcome = 'skipped' | 'unchanged' | 'saved' | 'rejected' | 'failed'
 interface Link { requirement_id: string; evidence_kind: EvidenceKind; evidence_id: string }
@@ -62,11 +66,13 @@ export async function weighPlanProgress(opts: PlanWeigherOptions): Promise<PlanW
     const context = await opts.read()
     if (!context) return 'failed'
     if (context.revision === null || !context.steps.length) return 'skipped'
+    const listSaved = () => receipts.slice(-24).map(r => ({ dataset: r.dataset, label: clip(r.label, 120), operation: r.operation }))
+    const saved = opts.freeze ? await opts.freeze('plan-weigher:saved', listSaved) : listSaved()
     const input = {
       plan: { steps: context.steps },
       records: context.records.map(r => ({ ...r, title: clip(String(r.title ?? ''), 400) })),
       turn: { request: clip(opts.message, 4000), answer: clip(opts.answer, 4000),
-        saved: receipts.slice(-24).map(r => ({ dataset: r.dataset, label: clip(r.label, 120), operation: r.operation })) },
+        saved },
     }
     let checked: ReturnType<typeof checkPlanProgress> | undefined, feedback: string[] | undefined
     for (let attempt = 0; attempt < 2; attempt++) {

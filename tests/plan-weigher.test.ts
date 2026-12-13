@@ -85,3 +85,19 @@ test('nothing proven writes nothing; nothing to weigh never calls the model', as
     assert.equal(h.calls.length, 0)
   }
 })
+
+test('a resumed claim reuses the saved list the first claim sent, not the weigher\'s own recovered commit', async () => {
+  // 2026-12-13: the writer recovered the weigher's plan_progress receipt on
+  // resume, the model input changed and the turn stopped with continuation_changed.
+  const recorded = new Map<string, unknown>()
+  const freeze = async <T>(key: string, value: () => T): Promise<T> => {
+    if (!recorded.has(key)) recorded.set(key, value())
+    return recorded.get(key) as T
+  }
+  const reply = JSON.stringify({ links: [{ requirement_id: 'q1', evidence_kind: 'artifact', evidence_id: 'a1' }], complete_steps: [] })
+  const first = harness([reply])
+  assert.equal(await weighPlanProgress({ ...first.opts, freeze }), 'saved')
+  const resumed = harness([reply], { receipts: [receipt('materials'), { ...receipt('plan'), recordId: 'p1', operation: 'updated' }] })
+  assert.equal(await weighPlanProgress({ ...resumed.opts, freeze }), 'saved')
+  assert.equal(resumed.calls[0].messages?.[0].content, first.calls[0].messages?.[0].content)
+})
